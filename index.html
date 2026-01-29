@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoonzyOffc</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --main:#ff9f1a;
+ --neon:#ff6a00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Poppins;
+ background:#000;
+ color:#fff;
+ overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+canvas{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+}
+
+/* INTRO */
+#intro{
+ position:fixed;inset:0;
+ background:#000;
+ display:flex;align-items:center;justify-content:center;
+ z-index:9999;
+ animation:intro 3s forwards;
+}
+@keyframes intro{
+ 0%,70%{opacity:1}
+ 100%{opacity:0;visibility:hidden}
+}
+#intro h1{
+ font-family:Teko;
+ font-size:4rem;
+ color:var(--main);
+ text-shadow:0 0 40px var(--neon);
+}
+
+/* HEADER */
+header{text-align:center;padding:60px 20px}
+.logo{
+ width:130px;height:130px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#ff9f1a,#ff5e00);
+ display:flex;align-items:center;justify-content:center;
+ font-size:52px;font-weight:900;color:#000;
+ box-shadow:0 0 50px var(--neon);
+ margin:auto;
+}
+h1{font-family:Teko;font-size:3.2rem;color:var(--main)}
+header p{opacity:.8}
+
+/* SEARCH */
+.search{width:90%;max-width:520px;margin:30px auto}
+.search input{
+ width:100%;padding:15px 22px;
+ border-radius:40px;border:none;
+ background:#111;color:#fff;
+ box-shadow:0 0 20px rgba(255,159,26,.4);
+}
+
+/* CONTAINER */
+.container{width:95%;max-width:1100px;margin:auto}
+.section{margin:60px 0}
+.section h2{
+ font-family:Teko;
+ color:var(--main);
+ font-size:2.2rem;
+ border-left:6px solid var(--main);
+ padding-left:15px;
+ margin-bottom:20px;
+}
+
+/* PRODUCT */
+.product{
+ position:relative;
+ background:linear-gradient(160deg,#151515,#0b0b0b);
+ border-radius:22px;
+ padding:20px;
+ margin-bottom:20px;
+ overflow:hidden;
+ box-shadow:0 0 30px rgba(0,0,0,.9);
+}
+.product::before{
+ content:"";
+ position:absolute;
+ inset:-2px;
+ background:linear-gradient(90deg,red,orange,yellow,lime,aqua,blue,purple,red);
+ z-index:-1;
+ animation:rgb 6s linear infinite;
+}
+@keyframes rgb{to{filter:hue-rotate(360deg)}}
+
+.head{
+ display:flex;
+ justify-content:space-between;
+ font-weight:700;
+ cursor:pointer;
+}
+.price{color:#00ffcc}
+
+.benefit{
+ display:none;
+ margin-top:15px;
+ background:#1a1a1a;
+ padding:15px;
+ border-radius:15px;
+}
+.benefit li{
+ padding:6px 0;
+ border-bottom:1px dashed rgba(255,255,255,.15);
+}
+.benefit li:last-child{border:none}
+
+.order{
+ margin-top:15px;
+ padding:14px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#ff9f1a,#ff5e00);
+ color:#000;
+ font-weight:800;
+ text-align:center;
+ cursor:pointer;
+ transition:.3s;
+}
+.order:hover{transform:scale(1.08)}
+
+/* PAYMENT */
+.payment{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+}
+.pay{
+ background:#111;
+ padding:20px;
+ border-radius:18px;
+ text-align:center;
+ box-shadow:0 0 20px rgba(255,159,26,.3);
+}
+.pay i{
+ font-size:40px;
+ color:var(--main);
+ margin-bottom:10px;
+}
+.pay p{font-weight:700}
+
+/* POPUP */
+.popup{
+ position:fixed;
+ bottom:100px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#111;
+ padding:14px 24px;
+ border-radius:40px;
+ box-shadow:0 0 25px rgba(255,159,26,.7);
+ display:none;
+ z-index:99;
+}
+
+/* FLOAT */
+.float{
+ position:fixed;
+ right:15px;
+ bottom:20px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.float a{
+ padding:15px 20px;
+ border-radius:50px;
+ color:#fff;
+ font-weight:700;
+ text-decoration:none;
+}
+.wa{background:#25D366}
+.tg{background:#0088cc}
+
+footer{text-align:center;padding:30px;opacity:.6}
+</style>
+</head>
+
+<body>
+
+<div id="intro"><h1>MoonzyOffc</h1></div>
+
+<canvas id="bg"></canvas>
+
+<header>
+ <div class="logo">M</div>
+ <h1>MoonzyOffc</h1>
+ <p>MoonzyOffc • Real • Store</p>
+</header>
+
+<div class="search">
+ <input id="search" placeholder="Cari produk...">
+</div>
+
+<div class="container">
+
+<div class="section">
+<h2>🔥 Produk & Layanan</h2>
+
+<script>
+const products=[
+["Reseller Panel","3K"],["Admin Panel","6K"],["Partner Panel","9K"],
+["Owner Panel","12K"],["Tangan Kanan Panel","15K"],
+["CEO Panel PROMO","10K"],["DEV Panel PROMO","15K"],
+["Murid Logo New","10K"],["Murid Paid Promote","5K"],
+["Murid Unband WA","5K"],["Murid Nokos VVIP","5K"],
+["Murid Push CH","10K"],["Murid Suntik Sosmed","5K"],
+["Jasa Pasang Bot PushKontak","-"],["Jasa Pasang Bot Bug","-"],
+["Jasa Pasang Bot Jaga Grup","-"],["Jasa Bikin Logo","-"],
+["Top Up All Game","-"],["Suntik All Sosmed","-"],
+["Akun FF / ML","-"],["Nokos WA +62","+234"]
+];
+
+document.write(products.map(p=>`
+<div class="product">
+ <div class="head">
+  <span>${p[0]}</span>
+  <span class="price">${p[1]}</span>
+ </div>
+ <ul class="benefit">
+  <li>Fast Respon</li>
+  <li>Premium Service</li>
+  <li>Trusted Seller</li>
+ </ul>
+ <div class="order" onclick="order('${p[0]}')">ORDER SEKARANG</div>
+</div>
+`).join(""));
+</script>
+</div>
+
+<div class="section">
+<h2>💳 Payment</h2>
+<div class="payment">
+ <div class="pay"><i class="fa-solid fa-wallet"></i><p>DANA<br>085385056073</p></div>
+ <div class="pay"><i class="fa-brands fa-google-pay"></i><p>GOPAY<br>08133346010</p></div>
+ <div class="pay"><i class="fa-solid fa-qrcode"></i><p>QRIS<br>Minta Admin</p></div>
+</div>
+</div>
+
+</div>
+
+<div class="popup" id="popup"></div>
+
+<div class="float">
+ <a class="wa" href="https://wa.me/6282228555311">WhatsApp</a>
+ <a class="tg" href="https://t.me/MoonzyOffc">Telegram</a>
+</div>
+
+<footer>© 2026 MoonzyOffc</footer>
+
+<script>
+/* PARTICLE BACKGROUND */
+const c=document.getElementById("bg"),ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();onresize=resize;
+let p=[];
+for(let i=0;i<90;i++)
+p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:2,dx:(Math.random()-.5),dy:(Math.random()-.5)});
+function anim(){
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle="#ff9f1a";
+ p.forEach(o=>{
+  ctx.beginPath();
+  ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+  ctx.fill();
+  o.x+=o.dx;o.y+=o.dy;
+  if(o.x<0||o.x>c.width)o.dx*=-1;
+  if(o.y<0||o.y>c.height)o.dy*=-1;
+ });
+ requestAnimationFrame(anim);
+}
+anim();
+
+/* SEARCH */
+search.onkeyup=function(){
+ let v=this.value.toLowerCase();
+ document.querySelectorAll(".product").forEach(p=>{
+  p.style.display=p.innerText.toLowerCase().includes(v)?"block":"none";
+ });
+}
+
+/* TOGGLE */
+document.querySelectorAll(".head").forEach(h=>{
+ h.onclick=()=> {
+  let b=h.parentElement.querySelector(".benefit");
+  b.style.display=b.style.display=="block"?"none":"block";
+ };
+});
+
+/* ORDER */
+function order(p){
+ window.open("https://wa.me/6282228555311?text=Halo%20Admin%20saya%20mau%20order%20"+p);
+}
+
+/* POPUP */
+const popup=document.getElementById("popup");
+const notif=["🔥 Order masuk","💸 TF sukses","💎 Buyer repeat","⚡ Produk laris"];
+setInterval(()=>{
+ popup.innerText=notif[Math.floor(Math.random()*notif.length)];
+ popup.style.display="block";
+ setTimeout(()=>popup.style.display="none",3500);
+},6000);
+</script>
+
+</body>
+</html>
